@@ -121,7 +121,7 @@ jobs:
             type=raw,value=${{ needs.release.outputs.major }}.${{ needs.release.outputs.minor }}
             type=raw,value=latest
       - name: Build and push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64,linux/arm64
@@ -154,7 +154,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: addon
           platforms: linux/amd64,linux/arm64
