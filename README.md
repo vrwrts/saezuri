@@ -260,10 +260,10 @@ How it behaves:
   cycle; you don't need to delete anything or restart the container.
 - **It only affects art Saezuri generated.** A cutout downloaded from the illustrations repo is
   left alone, because that repo is the state of the art and everyone benefits from it being right.
-  If a note fixes a species the repo gets wrong, [contribute it
-  upstream](https://github.com/vrwrts/saezuri-illustrations) rather than keeping the fix local — the
-  pipeline ships its own `species-notes.json` that yours is layered over, and that is the file to
-  send a PR to.
+  If a note fixes a species the repo gets wrong,
+  [contribute it upstream](https://github.com/vrwrts/saezuri-illustrations) rather than keeping the
+  fix local — the pipeline ships its own `species-notes.json` that yours is layered over, and that
+  is the file to send a PR to.
 - **It needs `GENERATE_API_KEY`.** A note is an instruction to the generator; with no key there is
   nothing to instruct.
 
