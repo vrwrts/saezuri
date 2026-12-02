@@ -103,7 +103,7 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v7 # triggering SHA == the released, tagged commit
-      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-qemu-action@v4
       - uses: docker/setup-buildx-action@v4
       - name: Log in to GHCR
         uses: docker/login-action@v4
@@ -145,7 +145,7 @@ jobs:
       # Fine: the wrapper's version comes from the job output below, and neither
       # config.yaml nor build.yaml is baked into the image.
       - uses: actions/checkout@v7
-      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-qemu-action@v4
       - uses: docker/setup-buildx-action@v4
       - name: Log in to GHCR
         uses: docker/login-action@v4
