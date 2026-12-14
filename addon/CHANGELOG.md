@@ -1,3 +1,10 @@
+# [2.2.0](https://github.com/vrwrts/saezuri/compare/v2.1.0...v2.2.0) (2026-12-14)
+
+
+### Features
+
+* write bird names along each silhouette ([#74](https://github.com/vrwrts/saezuri/issues/74)) ([6c7714f](https://github.com/vrwrts/saezuri/commit/6c7714f1a0037f928f8a4f49c5255859611e2414))
+
 # [2.1.0](https://github.com/vrwrts/saezuri/compare/v2.0.1...v2.1.0) (2026-11-08)
 
 
