@@ -309,6 +309,8 @@ How it behaves:
   This works for a single pose of a pair, and for a bird that hasn't been heard in weeks: every
   refresh compares what's on disk against what should be there and repairs the difference, at
   startup as well as while running.
+  After replacing a PNG in place, rebuild the manifest by restarting Saezuri or running
+  `python3 /opt/saezuri/pipeline/worker.py --rebuild` inside its container.
 - **Licensing.** The illustrations (and the generation pipeline the image bundles) are
   **CC-BY-NC-SA-4.0** — non-commercial. See the illustrations repo and _Credits and licensing_ below.
 
