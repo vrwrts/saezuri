@@ -21,8 +21,7 @@ function storedTheme(): ThemePref {
   return 'auto'
 }
 
-/** `auto` follows the OS via matchMedia, which is absent in jsdom — so it resolves
- *  to light there. */
+/** `auto` follows the OS via matchMedia, falling back to light where it is absent. */
 function resolveTheme(pref: ThemePref): 'light' | 'dark' {
   if (pref === 'auto') {
     return typeof matchMedia !== 'undefined' && matchMedia(DARK_QUERY).matches ? 'dark' : 'light'

@@ -14,9 +14,7 @@ const themeLabel = (t: ThemePref) => t.charAt(0).toUpperCase() + t.slice(1)
 // in index.css so the element is unmounted only after the exit finishes.
 const PANEL_ANIM_MS = 160
 
-/** Skip the enter/exit animation when the user asked to reduce motion — and in
- *  jsdom, which has no matchMedia, so the popover mounts/unmounts synchronously in
- *  tests. */
+/** Skip the enter/exit animation when the user asked to reduce motion. */
 function animationsOff(): boolean {
   return typeof matchMedia === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches
 }
