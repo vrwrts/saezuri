@@ -1,10 +1,13 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { SettingsMenu } from './SettingsMenu.tsx'
 
 beforeEach(() => localStorage.clear())
 afterEach(() => localStorage.clear())
+
+// The popover stays mounted until its exit animation finishes.
+const expectMenuToClose = () => waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
 
 const openMenu = () => fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
 
@@ -36,7 +39,7 @@ describe('SettingsMenu', () => {
     expect(screen.getByRole('radiogroup', { name: 'Theme' })).toBeInTheDocument()
   })
 
-  it('closes on Escape and on outside click', () => {
+  it('closes on Escape and on outside click', async () => {
     render(
       <div>
         <button type="button">outside</button>
@@ -45,11 +48,11 @@ describe('SettingsMenu', () => {
     )
     openMenu()
     fireEvent.keyDown(document, { key: 'Escape' })
-    expect(screen.queryByRole('menu')).toBeNull()
+    await expectMenuToClose()
 
     openMenu()
     fireEvent.mouseDown(screen.getByText('outside'))
-    expect(screen.queryByRole('menu')).toBeNull()
+    await expectMenuToClose()
   })
 
   it('applies a theme choice to <html> and persists it', () => {
