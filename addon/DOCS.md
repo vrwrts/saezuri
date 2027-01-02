@@ -78,6 +78,9 @@ generic silhouette, still labelled and still sized by their real count.
 | **Pause between generations** | `6`                             | Seconds between generated illustrations. Lower if your plan allows, raise if rate-limited.          |
 | **Species notes**             | none                            | Per-bird prompt corrections, see below.                                                             |
 
+After replacing a PNG in place, rebuild the manifest by restarting the add-on or running
+`python3 /opt/saezuri/pipeline/worker.py --rebuild` inside its container.
+
 Generation costs money at your provider's rates and is entirely optional. Everything
 works without a key.
 
